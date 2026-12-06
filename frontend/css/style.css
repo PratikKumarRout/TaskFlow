@@ -1,487 +1,141 @@
-
-/* ========================================
-   1. DESIGN TOKENS
-======================================== */
+/* 1. global styles */
 
 :root {
-    --bg-primary: #f3f5f8;
-    --bg-surface: #ffffff;
-
-    --text-primary: #252b36;
-    --text-secondary: #858d9b;
-
-    --accent: #35b779;
-    --accent-hover: #269d65;
-
-    --border-color: #e9ecf1;
-
-    --radius-sm: 0.65rem;
-    --radius-md: 0.9rem;
-    --radius-lg: 1.25rem;
-
-    --shadow-soft:
-        5px 5px 12px #dce0e7,
-        -5px -5px 12px #ffffff;
-
-    --shadow-inset:
-        inset 3px 3px 7px #dce0e7,
-        inset -3px -3px 7px #ffffff;
-
-    --content-width: 46rem;
+    --shadow-offset: 5px 5px 10px;
+    --shadow-darkoffset: -5px -5px 10px;
 }
-
-
-/* ========================================
-   2. RESET & BASE STYLES
-======================================== */
 
 * {
     margin: 0;
     padding: 0;
     box-sizing: border-box;
+
 }
 
 body {
-    min-height: 100vh;
-    background: var(--bg-primary);
-    color: var(--text-primary);
+    background-color: #f3f5f8;
     font-family: Arial, Helvetica, sans-serif;
-    line-height: 1.5;
 }
 
-button,
-input {
-    font: inherit;
-}
-
-button {
-    cursor: pointer;
-}
-
-button:focus-visible,
-input:focus-visible {
-    outline: 2px solid var(--accent);
-    outline-offset: 3px;
-}
-
-
-/* ========================================
-   3. MAIN LAYOUT
-======================================== */
+/* ==============================
+   2. Main Application Container
+================================= */
 
 .app-container {
-    width: min(100% - 2rem, var(--content-width));
+    width: min(100% - 2rem, 46rem);
     margin-inline: auto;
-    padding-block: clamp(2rem, 7vh, 4.5rem);
+    padding-block: 2rem;
 }
 
+/* ==============================
+   3. Profile Header
+================================= */
 
-/* ========================================
-   4. PROFILE HEADER
-======================================== */
+.profile-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 3rem;
+}
 
-.profile-header,
 .profile-info {
     display: flex;
     align-items: center;
-}
-
-.profile-header {
-    justify-content: space-between;
-    gap: 1rem;
-    margin-bottom: clamp(2.5rem, 7vw, 4rem);
-}
-
-.profile-info {
     gap: 0.85rem;
 }
 
 .profile-avatar {
     width: 3rem;
-    aspect-ratio: 1;
-    display: grid;
-    place-items: center;
-
+    height: 3rem;
     border-radius: 50%;
-    background: var(--bg-primary);
-    box-shadow: var(--shadow-soft);
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    background-color: #ffffff;
+    color: #35b779;
 
     font-size: 1.2rem;
-    font-weight: 700;
+    font-weight: bold;
+
+    box-shadow: var(--shadow-offset) #dce0e7, var(--shadow-darkoffset) #ffffff;
 }
 
 .profile-details h1 {
     font-size: 1.1rem;
-    font-weight: 700;
+    color: #252b36;
 }
 
 .profile-details p {
-    color: var(--text-secondary);
+    margin-top: 0.25rem;
     font-size: 0.8rem;
+    color: #858d9b;
 }
 
 .profile-label {
-    padding: 0.35rem 0.7rem;
-    border: 1px solid var(--border-color);
-    border-radius: 2rem;
-
-    color: var(--text-secondary);
     font-size: 0.65rem;
-    font-weight: 700;
-    letter-spacing: 0.08em;
+    font-weight: bold;
+    letter-spacing: 0.08rem;
+    color: #858d9b;
 }
 
-
-/* ========================================
-   5. PROGRESS SECTION
-======================================== */
+/* ==============================
+   4. Progress Section
+================================= */
 
 .progress-section {
     display: flex;
-    flex-direction: column;
     align-items: center;
-    gap: 1.25rem;
-
-    padding: clamp(1.5rem, 5vw, 2.5rem);
+    gap: 2rem;
     margin-bottom: 3rem;
-
-    background: var(--bg-primary);
-    border-radius: var(--radius-lg);
-    box-shadow: var(--shadow-soft);
 }
 
 .progress-ring {
-    --progress: 0deg;
-
-    width: clamp(9rem, 35vw, 11rem);
+    width: 9rem;
     aspect-ratio: 1;
-
-    display: grid;
-    place-items: center;
-
     border-radius: 50%;
-    background: conic-gradient(
-        var(--accent) var(--progress),
-        #dfe4e9 var(--progress)
-    );
-
-    position: relative;
-    box-shadow: var(--shadow-soft);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: conic-gradient(#35b779 0deg, #dfe4e9 0deg);
+    box-shadow: var(--shadow-offset) #dce0e7, var(--shadow-darkoffset) #ffffff;
 }
 
 .progress-ring-inner {
-    width: 82%;
+    width: 7.5rem;
     aspect-ratio: 1;
+    border-radius: 50%;
 
     display: flex;
     flex-direction: column;
     align-items: center;
     justify-content: center;
 
-    border-radius: 50%;
-    background: var(--bg-primary);
-
-    box-shadow: var(--shadow-inset);
+    background-color: #f3f5f8;
+    box-shadow: inset var(--shadow-offset) #dce0e7, inset var(--shadow-offset) #ffffff;
 }
 
 .progress-percentage {
-    color: var(--text-primary);
-    font-size: clamp(1.7rem, 6vw, 2.2rem);
-    font-weight: 700;
-    line-height: 1.2;
-    font-variant-numeric: tabular-nums;
+    font-size: 1.7rem;
+    font-weight: bold;
+    color: #252b36;
 }
 
 .progress-caption {
-    margin-top: 0.3rem;
-    color: var(--text-secondary);
+    margin-top: 0.2rem;
     font-size: 0.6rem;
-    font-weight: 700;
-    letter-spacing: 0.12em;
-}
-
-.progress-info {
-    text-align: center;
+    letter-spacing: 0.08rem;
+    color: #858d9b;
 }
 
 .progress-info h2 {
-    font-size: 1.1rem;
-    font-weight: 600;
+    font-size: 1.2rem;
+    color: #252b36;
 }
 
 .progress-info p {
-    margin-top: 0.2rem;
-    color: var(--text-secondary);
+    margin-top: 0.4rem;
     font-size: 0.85rem;
-}
-
-
-/* ========================================
-   6. TASK SECTION
-======================================== */
-
-.tasks-section {
-    width: 100%;
-}
-
-.section-header {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 1rem;
-
-    margin-bottom: 1.25rem;
-}
-
-.section-header h2 {
-    font-size: 1.3rem;
-    font-weight: 700;
-}
-
-.section-header p {
-    margin-top: 0.2rem;
-    color: var(--text-secondary);
-    font-size: 0.8rem;
-}
-
-.task-count {
-    flex-shrink: 0;
-    color: var(--text-secondary);
-    font-size: 0.75rem;
-}
-
-
-/* ========================================
-   7. TASK INPUT FORM
-======================================== */
-
-.task-form {
-    display: flex;
-    gap: 0.7rem;
-    margin-bottom: 1.5rem;
-}
-
-.task-form input {
-    min-width: 0;
-    flex: 1;
-
-    padding: 0.85rem 1rem;
-
-    border: 1px solid var(--border-color);
-    border-radius: var(--radius-md);
-
-    background: var(--bg-surface);
-    color: var(--text-primary);
-
-    font-size: 0.85rem;
-}
-
-.task-form input::placeholder {
-    color: #a3aab5;
-}
-
-.add-task-button {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 0.4rem;
-
-    padding: 0.75rem 1rem;
-
-    border: none;
-    border-radius: var(--radius-md);
-
-    background: var(--accent);
-    color: white;
-
-    font-size: 0.8rem;
-    font-weight: 600;
-
-    transition: background 0.2s ease;
-}
-
-.add-task-button:hover {
-    background: var(--accent-hover);
-}
-
-.add-task-button span:first-child {
-    font-size: 1.2rem;
-    line-height: 1;
-}
-
-
-/* ========================================
-   8. TASK LIST & ITEMS
-======================================== */
-
-.task-list {
-    display: flex;
-    flex-direction: column;
-    gap: 0.75rem;
-
-    list-style: none;
-}
-
-.task-item {
-    display: flex;
-    align-items: center;
-    gap: 0.85rem;
-
-    padding: 1rem;
-
-    background: var(--bg-surface);
-    border: 1px solid var(--border-color);
-    border-radius: var(--radius-md);
-
-    transition: border-color 0.2s ease;
-}
-
-.task-item:hover {
-    border-color: #cdd5df;
-}
-
-.task-checkbox {
-    width: 1.2rem;
-    height: 1.2rem;
-    flex-shrink: 0;
-
-    accent-color: var(--accent);
-    cursor: pointer;
-}
-
-.task-title {
-    flex: 1;
-    min-width: 0;
-
-    overflow-wrap: anywhere;
-    font-size: 0.88rem;
-}
-
-.task-item.completed .task-title {
-    color: var(--text-secondary);
-    text-decoration: line-through;
-}
-
-.delete-task-button {
-    padding: 0.4rem;
-
-    border: none;
-    border-radius: 0.4rem;
-
-    background: transparent;
-    color: var(--text-secondary);
-
-    font-size: 1rem;
-    line-height: 1;
-
-    transition: color 0.2s ease;
-}
-
-.delete-task-button:hover {
-    color: #dc5555;
-}
-
-
-/* ========================================
-   9. EMPTY STATE
-======================================== */
-
-.empty-state {
-    padding: 2rem 1rem;
-    text-align: center;
-}
-
-.empty-state[hidden] {
-    display: none;
-}
-
-.empty-icon {
-    display: inline-grid;
-    place-items: center;
-
-    width: 2.75rem;
-    aspect-ratio: 1;
-    margin-bottom: 0.8rem;
-
-    border-radius: 50%;
-    background: #e3f5ec;
-    color: var(--accent);
-
-    font-size: 1.3rem;
-}
-
-.empty-state h3 {
-    font-size: 1rem;
-}
-
-.empty-state p {
-    margin-top: 0.3rem;
-    color: var(--text-secondary);
-    font-size: 0.8rem;
-}
-
-
-/* ========================================
-   10. FOOTER
-======================================== */
-
-.app-footer {
-    margin-top: 3rem;
-    text-align: center;
-}
-
-.app-footer p {
-    color: var(--text-secondary);
-    font-size: 0.7rem;
-}
-
-.app-footer span {
-    padding-inline: 0.2rem;
-}
-
-
-/* ========================================
-   11. ACCESSIBILITY
-======================================== */
-
-.visually-hidden {
-    position: absolute;
-    width: 1px;
-    height: 1px;
-    padding: 0;
-    margin: -1px;
-
-    overflow: hidden;
-    clip: rect(0, 0, 0, 0);
-    white-space: nowrap;
-    border: 0;
-}
-
-
-/* ========================================
-   12. RESPONSIVE DESIGN
-======================================== */
-
-@media (max-width: 480px) {
-
-    .app-container {
-        width: min(100% - 1.5rem, var(--content-width));
-    }
-
-    .task-form {
-        gap: 0.5rem;
-    }
-
-    .add-task-button {
-        padding-inline: 0.8rem;
-    }
-
-    .section-header h2 {
-        font-size: 1.15rem;
-    }
-
-    .task-item {
-        padding: 0.85rem;
-    }
-
+    color: #858d9b;
 }
