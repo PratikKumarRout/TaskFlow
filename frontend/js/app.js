@@ -20,9 +20,16 @@ taskForm.addEventListener("submit", function (event) {
 
     const checkbox = document.createElement("input");
     checkbox.type = "checkbox";
+    checkbox.id = `task-${Date.now()}`;
 
     const taskLabel = document.createElement("label");
     taskLabel.textContent = taskText;
+    taskLabel.htmlFor = checkbox.id;
+
+    const editButton = document.createElement("button");
+    editButton.type = "button";
+    editButton.classList.add("edit-task-button");
+    editButton.textContent = "Edit";
 
     const deleteButton = document.createElement("button");
     deleteButton.classList.add("delete-task-button");
@@ -30,6 +37,8 @@ taskForm.addEventListener("submit", function (event) {
 
     newTask.appendChild(checkbox);
     newTask.appendChild(taskLabel);
+    newTask.appendChild(editButton);
+    newTask.appendChild(deleteButton);
 
     taskList.appendChild(newTask);
 
@@ -38,5 +47,18 @@ taskForm.addEventListener("submit", function (event) {
 
     console.log(newTask);
     console.log(checkbox);
+
+});
+
+// Handle task deletion
+taskList.addEventListener("click", function (event) {
+
+    if (event.target.classList.contains("delete-task-button")) {
+
+        const taskItem = event.target.closest(".task-item");
+
+        taskItem.remove();
+
+    }
 
 });
