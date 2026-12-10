@@ -176,6 +176,8 @@ body {
     color: #252b36;
     font-size: 0.9rem;
     cursor: pointer;
+    flex: 1;
+    min-width: 0;
 }
 
 /* ==============================
@@ -225,4 +227,66 @@ body {
     font-size: 1rem;
     font-weight: bold;
     cursor: pointer;
+}
+
+/* ==============================
+   Delete Task Button
+============================== */
+.delete-task-button {
+    border: none;
+    background: transparent;
+    color: #e05b5b;
+    font-size: 0.85rem;
+    font-weight: 600;
+    padding: .5rem .75rem;
+    border-radius: .5rem;
+    cursor: pointer;
+    transition: background-color .2s ease;
+}
+
+.delete-task-button:hover {
+    background-color: #fff0f0;
+}
+
+/* ==============================
+   Edit Task Button
+============================== */
+
+.edit-task-button {
+    border: none;
+    margin-left: auto;
+    background: transparent;
+    color: #5276c7;
+    font-size: 0.85rem;
+    font-weight: 600;
+    padding: 0.5rem 0.75rem;
+    border-radius: 0.5rem;
+    cursor: pointer;
+    transition: background-color 0.2s ease;
+}
+
+.edit-task-button:hover {
+    background-color: #edf2ff;
+}
+
+/* ==============================
+   Responsive Design
+============================== */
+
+@media (max-width: 480px) {
+
+    .app-container {
+        width: min(100% - 1.5rem, 46rem);
+    }
+
+    .task-item {
+        gap: 0.5rem;
+    }
+
+    .edit-task-button,
+    .delete-task-button {
+        padding: 0.4rem;
+        font-size: 0.75rem;
+    }
+
 }
