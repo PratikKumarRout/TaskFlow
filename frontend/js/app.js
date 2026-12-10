@@ -5,6 +5,20 @@
 const taskForm = document.querySelector("#taskForm");
 const taskList = document.querySelector("#taskList");
 const taskInput = document.getElementById("taskInput");
+const progressPercentage = document.querySelector(".progress-percentage");
+const progressInfo = document.querySelector(".progress-info p");
+
+function updateProgress() {
+    const totalTasks = taskList.querySelectorAll(".task-item").length;
+
+    const completeTask = taskList.querySelectorAll('.task-item input[type="checkbox"]:checked').length;
+
+    const percentage = totalTasks === 0 ? 0 : Math.round((completeTask / totalTasks) * 100);
+
+    progressPercentage.textContent = `${percentage}%`;
+
+    progressInfo.textContent = `${completeTask} of ${totalTasks} tasks completed`;
+}
 
 // Handle Form Submission
 taskForm.addEventListener("submit", function (event) {
@@ -75,4 +89,10 @@ taskList.addEventListener("click", function (event) {
 
     }
 
+});
+
+taskList.addEventListener("change", function (event) {
+    if (event.target.matches('input[type="checkbox"]')) {
+        updateProgress();
+    }
 });
