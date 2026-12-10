@@ -22,7 +22,7 @@ function updateProgress() {
     progressRing.style.setProperty(
         "--progress", `${percentage * 3.6}deg`
     );
-    
+
     progressInfo.textContent = `${completeTask} of ${totalTasks} tasks completed`;
 }
 
@@ -30,7 +30,9 @@ function updateProgress() {
 taskForm.addEventListener("submit", function (event) {
 
     event.preventDefault();
+
     const taskText = taskInput.value.trim();
+
     if (taskText === "") {
         return;
     }
@@ -61,12 +63,10 @@ taskForm.addEventListener("submit", function (event) {
     newTask.appendChild(deleteButton);
 
     taskList.appendChild(newTask);
+    updateProgress();
 
     taskInput.value = "";
     taskInput.focus();
-
-    console.log(newTask);
-    console.log(checkbox);
 
 });
 
