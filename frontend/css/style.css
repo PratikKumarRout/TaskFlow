@@ -93,13 +93,14 @@ body {
 }
 
 .progress-ring {
+    --progress: 0deg;
     width: 9rem;
     aspect-ratio: 1;
     border-radius: 50%;
     display: flex;
     align-items: center;
     justify-content: center;
-    background: conic-gradient(#35b779 0deg, #ffffff 0deg);
+    background: conic-gradient(#35b779 var(--progress), #ffffff var(--progress));
     box-shadow: var(--shadow-offset) #dce0e7, var(--shadow-darkoffset) #ffffff;
 }
 

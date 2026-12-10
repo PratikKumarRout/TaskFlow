@@ -17,6 +17,12 @@ function updateProgress() {
 
     progressPercentage.textContent = `${percentage}%`;
 
+    const progressRing = document.querySelector(".progress-ring");
+
+    progressRing.style.setProperty(
+        "--progress", `${percentage * 3.6}deg`
+    );
+    
     progressInfo.textContent = `${completeTask} of ${totalTasks} tasks completed`;
 }
 
@@ -72,6 +78,7 @@ taskList.addEventListener("click", function (event) {
         const taskItem = event.target.closest(".task-item");
 
         taskItem.remove();
+        updateProgress();
 
     }
 
