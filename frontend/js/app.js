@@ -61,4 +61,18 @@ taskList.addEventListener("click", function (event) {
 
     }
 
+    //handle task editing
+    if (event.target.classList.contains("edit-task-button")) {
+
+        const taskItem = event.target.closest(".task-item");
+        const taskLabel = taskItem.querySelector("label");
+
+        const updatedText = prompt("Edit your task:", taskLabel.textContent);
+
+        if (updatedText !== null && updatedText.trim() !== "") {
+            taskLabel.textContent = updatedText.trim();
+        }
+
+    }
+
 });
